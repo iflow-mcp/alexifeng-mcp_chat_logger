@@ -1,0 +1,3 @@
+#!/bin/bash
+cd /app/auto-mcp-upload/data/10404
+(echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"clientInfo":{"name":"tester","version":"1.0.0"}}}' && echo '{"jsonrpc":"2.0","method":"notifications/initialized"}' && echo '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}') | /app/auto-mcp-upload/.venv/bin/python chat_logger.py 2>&1 | grep -A 20 '"result"'
